@@ -1,0 +1,88 @@
+---
+---
+
+<h1 id="sceptix-wordmark">
+  <span class="word-muted">The</span>
+  <span class="word-highlight">sceptix</span>
+  <span class="word-muted">club</span>
+</h1>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fira+Sans:wght@700;800;900&display=swap');
+
+  #sceptix-wordmark {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+    z-index: 3;
+    font-family: 'Fira Sans', sans-serif;
+    font-weight: 800;
+    user-select: none;
+    text-align: center;
+    will-change: opacity, transform;
+
+    /* Always positioned immediately below the logo with exact responsive gap */
+    top: calc(var(--hero-logo-top, 36%) + (var(--hero-logo-size, min(44vmin, 180px)) / 2) + var(--hero-gap, 20px));
+  }
+
+  #sceptix-wordmark .word-muted {
+    color: rgba(255, 255, 255, 0.44);
+    font-weight: 800;
+  }
+
+  #sceptix-wordmark .word-highlight {
+    color: #ffffff;
+    font-weight: 800;
+  }
+
+  /* Mobile portrait & narrow screens:
+     Strictly 3 lines (The / sceptix / club) centered so each word has its own line.
+     Generously sized, bold, impactful, and properly centered with the logo. */
+  @media (max-width: 768px) {
+    #sceptix-wordmark {
+      font-size: clamp(2.5rem, 11vw, 4.2rem);
+      line-height: 0.92;
+      letter-spacing: -0.03em;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.06em;
+      white-space: nowrap;
+    }
+  }
+
+  /* Wide screens: entire text fits cleanly on 1 single line */
+  @media (min-width: 769px) {
+    #sceptix-wordmark {
+      font-size: clamp(3.4rem, 6.8vw, 8rem);
+      line-height: 1;
+      letter-spacing: -0.035em;
+      white-space: nowrap;
+      display: inline-flex;
+      flex-direction: row;
+      justify-content: center;
+      align-items: baseline;
+      gap: 0.22em;
+    }
+  }
+
+  @media (min-width: 1200px) {
+    #sceptix-wordmark {
+      font-size: 8rem;
+    }
+  }
+
+  /* Landscape / short screens where height is constrained: scale font down cleanly */
+  @media (max-height: 520px) {
+    #sceptix-wordmark {
+      font-size: clamp(1.8rem, 5.5vw, 3.2rem);
+      white-space: nowrap;
+      display: inline-flex;
+      flex-direction: row;
+      justify-content: center;
+      align-items: baseline;
+      gap: 0.22em;
+    }
+  }
+</style>

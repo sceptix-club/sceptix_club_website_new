@@ -1,0 +1,46 @@
+---
+---
+
+<p id="liberate-text" aria-live="polite">Liberate the mind</p>
+
+<style>
+  #liberate-text {
+    position: absolute;
+    z-index: 4;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    font-family: Inter, Roboto, 'Helvetica Neue', Arial, sans-serif;
+    font-size: clamp(20px, 3.2vw, 36px);
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #000000;
+    background: transparent;
+    opacity: 0;
+    white-space: nowrap;
+    pointer-events: none;
+    will-change: opacity, transform, clip-path;
+    clip-path: inset(0 100% 0 0);
+  }
+
+  #liberate-text.revealed {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+
+  @media (max-width: 768px) {
+    #liberate-text {
+      font-size: clamp(14px, 4.2vw, 20px);
+      letter-spacing: 0.16em;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #liberate-text {
+      opacity: 1 !important;
+      clip-path: none !important;
+    }
+  }
+</style>

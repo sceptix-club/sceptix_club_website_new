@@ -1,0 +1,63 @@
+---
+import SceptixLogo from "./hero/SceptixLogo.astro";
+import SceptixWordmark from "./hero/SceptixWordmark.astro";
+import LiberateText from "./hero/LiberateText.astro";
+---
+
+<section id="sceptix-scene">
+  <div id="sceptix-stage">
+    <SceptixLogo />
+    <SceptixWordmark />
+    <LiberateText />
+  </div>
+</section>
+
+<style>
+  #sceptix-scene {
+    position: relative;
+    height: 100vh;
+    height: 100dvh;
+    background: #000;
+    overflow: hidden;
+  }
+
+  #sceptix-stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    contain: paint;
+
+    /* Mobile portrait (default): 3-line wordmark, well-balanced centering */
+    --hero-logo-top: 36%;
+    --hero-logo-size: min(44vmin, 180px);
+    --hero-gap: 20px;
+  }
+
+  /* Short / landscape screens: scale down logo & gap so everything fits without overlap */
+  @media (max-height: 520px) {
+    #sceptix-stage {
+      --hero-logo-top: 32%;
+      --hero-logo-size: min(32vh, 120px);
+      --hero-gap: 12px;
+    }
+  }
+
+  /* Tablets & Desktops where 1-line wordmark fits */
+  @media (min-width: 769px) and (min-height: 521px) {
+    #sceptix-stage {
+      --hero-logo-top: 40%;
+      --hero-logo-size: min(30vmin, 240px);
+      --hero-gap: 28px;
+    }
+  }
+</style>
+
+<script>
+  import { initHeroAnimation } from "./hero/heroAnimation";
+  initHeroAnimation();
+</script>
