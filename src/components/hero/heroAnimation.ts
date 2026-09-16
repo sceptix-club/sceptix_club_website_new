@@ -2,24 +2,32 @@ import gsap from 'gsap';
 
 /**
  * Initialises and runs the Sceptix hero entrance animation.
- * Handles the three-phase sequence: logo spin → zoom-bar takeover → tagline reveal.
+ * Handles the three-phase sequence: logo spin → zoom-bar takeover → logo-turn reveal.
  */
 export function initHeroAnimation() {
   const wrap = document.getElementById('sceptix-logo-wrap') as HTMLElement | null;
   const logo = document.getElementById('sceptix-logo') as HTMLElement | null;
   const zoomBar = document.getElementById('sceptix-zoom-bar') as HTMLElement | null;
   const wordmark = document.getElementById('sceptix-wordmark') as HTMLElement | null;
-  const liberate = document.getElementById('liberate-text') as HTMLElement | null;
+  const liberateSection = document.getElementById('liberate-section') as HTMLElement | null;
+  const liberateText = document.getElementById('liberate-text') as HTMLElement | null;
+  const liberateLogoInner = (document.getElementById('liberate-logo-inner') || document.getElementById('liberate-logo-wrap')) as HTMLElement | null;
   const stage = document.getElementById('sceptix-stage') as HTMLElement | null;
   const scene = document.getElementById('sceptix-scene') as HTMLElement | null;
 
-  if (!wrap || !logo || !zoomBar || !liberate || !stage || !wordmark || !scene) return;
+  if (!wrap || !logo || !zoomBar || !liberateSection || !liberateText || !liberateLogoInner || !stage || !wordmark || !scene) return;
+
+  // ── Clean 1:1 responsive scaling ──────────────────────────────────────
+  const SCALE_FACTOR = 1;
+  const INITIAL_SCALE = 1;
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   if (reduceMotion) {
-    gsap.set(wrap, { xPercent: -50, yPercent: -50, x: 0, y: 0, rotation: 0, scale: 1 });
-    gsap.set(liberate, { opacity: 1, clipPath: 'inset(0 0% 0 0)' });
+    gsap.set(wrap, { xPercent: -50, yPercent: -50, x: 0, y: 0, rotation: 0, scale: INITIAL_SCALE });
+    gsap.set(liberateSection, { opacity: 1 });
+    gsap.set(liberateText, { opacity: 1, y: 0 });
+    gsap.set(liberateLogoInner, { opacity: 1, rotation: 0 });
     gsap.set([stage, scene, document.body], { backgroundColor: '#ffffff' });
     return;
   }
@@ -28,23 +36,22 @@ export function initHeroAnimation() {
   const ROTATION = 75;
   const PHASE1_DUR = 1.40;
   const PHASE2_DUR = 0.55;
-  const TEXT_DUR = 0.70;
   const PHASE2_START = PHASE1_DUR;
-  const TEXT_START = PHASE2_START + PHASE2_DUR;
+  const REVEAL_START = PHASE2_START + PHASE2_DUR;
 
   // ── Helpers ────────────────────────────────────────────────────────────
   function computeScales() {
     const vw = window.innerWidth;
     const vh = window.innerHeight;
     const diagonal = Math.hypot(vw, vh);
-    const layoutBase = wrap!.offsetWidth || 200;
+    // Visual base layout size (unscaled)
+    const layoutBase = (wrap!.offsetWidth || 600) / SCALE_FACTOR;
 
     // Scale the logo until its diagonal bar spans ~85% of viewport diagonal.
-    // At scale `mid`, bar length = layoutBase * 0.63 * mid.
     const mid = Math.max(2.5, Math.min(6.5, (diagonal * 0.85) / (layoutBase * 0.63)));
 
     // White box scale needed to cover all viewport corners from the bar size at mid
-    const finalBarScale = Math.max(18, Math.ceil((diagonal / (layoutBase * 0.11 * mid)) * 1.6));
+    const finalBarScale = Math.max(25, Math.ceil((diagonal / (layoutBase * 0.11 * mid)) * 1.8));
 
     return { mid, finalBarScale };
   }
@@ -109,21 +116,16 @@ export function initHeroAnimation() {
     x: 0,
     y: 0,
     rotation: 0,
-    scale: 1,
+    scale: INITIAL_SCALE,
     opacity: 1,
     transformOrigin: '50% 50%',
   });
   gsap.set(logo, { opacity: 1 });
   positionZoomBar();
   gsap.set([stage, scene], { backgroundColor: '#000000' });
-  gsap.set(liberate, {
-    xPercent: -50,
-    yPercent: -50,
-    x: 0,
-    y: 0,
-    opacity: 0,
-    clipPath: 'inset(0 100% 0 0)',
-  });
+  gsap.set(liberateSection, { opacity: 0 });
+  gsap.set(liberateText, { opacity: 0, x: -20, clipPath: 'inset(0 100% 0 0)' });
+  gsap.set(liberateLogoInner, { opacity: 0, rotation: -75, scale: 0.88 });
   gsap.set(wordmark, { opacity: 1, y: 0 });
 
   lockScroll();
@@ -143,24 +145,26 @@ export function initHeroAnimation() {
       onComplete: () => {
         isAnimating = false;
         isCompleted = true;
-        liberate!.classList.add('revealed');
+        liberateSection!.classList.add('revealed');
         gsap.set([stage, scene, document.body, document.documentElement], { backgroundColor: '#ffffff' });
         gsap.set(wrap!, { opacity: 0 });
         unlockScroll();
       },
     });
 
-    tl.set(wrap!, { rotation: 0, scale: 1, x: 0, y: 0, opacity: 1 }, 0);
+    tl.set(wrap!, { rotation: 0, scale: INITIAL_SCALE, x: 0, y: 0, opacity: 1 }, 0);
     tl.set(logo!, { opacity: 1 }, 0);
     tl.set(zoomBar!, { opacity: 0, scale: 1 }, 0);
     tl.set([stage, scene], { backgroundColor: '#000000' }, 0);
-    tl.set(liberate!, { opacity: 0, clipPath: 'inset(0 100% 0 0)' }, 0);
+    tl.set(liberateSection!, { opacity: 0 }, 0);
+    tl.set(liberateText!, { opacity: 0, x: -20, clipPath: 'inset(0 100% 0 0)' }, 0);
+    tl.set(liberateLogoInner!, { opacity: 0, rotation: -75, scale: 0.88 }, 0);
 
     // Phase 1: Rotation 0 -> 75deg
     tl.to(wrap!, { rotation: ROTATION, duration: PHASE1_DUR, ease: 'power1.inOut' }, 0);
 
-    // Phase 1: Scale 1 -> MID_SCALE
-    tl.to(wrap!, { scale: MID_SCALE, duration: PHASE1_DUR, ease: 'power2.in' }, 0);
+    // Phase 1: Scale INITIAL_SCALE -> MID_SCALE / SCALE_FACTOR (staying vector-sharp)
+    tl.to(wrap!, { scale: MID_SCALE / SCALE_FACTOR, duration: PHASE1_DUR, ease: 'power2.in' }, 0);
 
     // Wordmark fades out early as logo expands
     tl.to(
@@ -204,16 +208,45 @@ export function initHeroAnimation() {
     // Dump wrapper once screen is solid white
     tl.set(wrap!, { opacity: 0 }, PHASE2_START + PHASE2_DUR);
 
-    // Phase 3: "Liberate the mind" reveals
-    tl.to(
-      liberate!,
+    // ── Phase 3: Logo turns inside its locked container on the right + becomes solid (#ababab) ──
+    tl.set(liberateSection!, { opacity: 1 }, REVEAL_START);
+
+    // Large decorative watermark: turns smoothly from -75° to 0° inside the right container,
+    // scaling up to 1 and fading up to full opacity with its solid grey fill #ababab
+    tl.fromTo(
+      liberateLogoInner!,
+      {
+        opacity: 0,
+        rotation: -75,
+        scale: 0.88,
+        transformOrigin: '50% 50%',
+      },
       {
         opacity: 1,
+        rotation: 0,
+        scale: 1,
+        duration: 1.35,
+        ease: 'power3.out',
+      },
+      REVEAL_START,
+    );
+
+    // "Liberate the mind" text: appears from left to right with clip-path wipe and subtle slide
+    tl.fromTo(
+      liberateText!,
+      {
+        opacity: 0,
+        x: -20,
+        clipPath: 'inset(0 100% 0 0)',
+      },
+      {
+        opacity: 1,
+        x: 0,
         clipPath: 'inset(0 0% 0 0)',
-        duration: TEXT_DUR,
+        duration: 1.05,
         ease: 'power2.out',
       },
-      TEXT_START + 0.06,
+      REVEAL_START + 0.15,
     );
 
     return tl;
@@ -235,20 +268,22 @@ export function initHeroAnimation() {
     hasTriggered = false;
     isCompleted = false;
     isAnimating = false;
-    liberate!.classList.remove('revealed');
+    liberateSection!.classList.remove('revealed');
     gsap.set(wordmark!, { opacity: 1, y: 0 });
     gsap.set([stage, scene, document.body], { backgroundColor: '#000000' });
-    gsap.set(wrap!, { xPercent: -50, yPercent: -50, x: 0, y: 0, rotation: 0, scale: 1, opacity: 1 });
+    gsap.set(wrap!, { xPercent: -50, yPercent: -50, x: 0, y: 0, rotation: 0, scale: INITIAL_SCALE, opacity: 1 });
     gsap.set(logo!, { opacity: 1 });
     positionZoomBar();
-    gsap.set(liberate!, { xPercent: -50, yPercent: -50, x: 0, y: 0, opacity: 0, clipPath: 'inset(0 100% 0 0)' });
+    gsap.set(liberateSection!, { opacity: 0 });
+    gsap.set(liberateText!, { opacity: 0, x: -20, clipPath: 'inset(0 100% 0 0)' });
+    gsap.set(liberateLogoInner!, { opacity: 0, rotation: -75, scale: 0.88 });
     lockScroll();
     window.scrollTo({ top: 0, behavior: 'instant' as any });
     window.addEventListener('wheel', onWheel, { passive: false });
     window.addEventListener('touchmove', onTouchMove, { passive: false });
     window.addEventListener('keydown', onKeyDown);
     window.addEventListener('scroll', onScrollAttempt as any);
-    hasTriggered = true;
+    hasTriggered = true; 
     timeline.play(0);
   }
 
@@ -316,7 +351,7 @@ export function initHeroAnimation() {
     if (!hasTriggered && timeline) {
       timeline.kill();
       timeline = buildTimeline();
-      gsap.set(wrap!, { xPercent: -50, yPercent: -50, x: 0, y: 0, rotation: 0, scale: 1, opacity: 1 });
+      gsap.set(wrap!, { xPercent: -50, yPercent: -50, x: 0, y: 0, rotation: 0, scale: INITIAL_SCALE, opacity: 1 });
       gsap.set(logo!, { opacity: 1 });
       positionZoomBar();
     }

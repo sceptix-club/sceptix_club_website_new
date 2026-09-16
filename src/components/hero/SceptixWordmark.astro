@@ -12,18 +12,22 @@
 
   #sceptix-wordmark {
     position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
+    left: 0;
+    right: 0;
+    width: 100%;
     margin: 0;
+    padding: 0 16px;
+    box-sizing: border-box;
     z-index: 3;
     font-family: 'Fira Sans', sans-serif;
     font-weight: 800;
     user-select: none;
     text-align: center;
+    pointer-events: none;
     will-change: opacity, transform;
 
-    /* Always positioned immediately below the logo with exact responsive gap */
-    top: calc(var(--hero-logo-top, 36%) + (var(--hero-logo-size, min(44vmin, 180px)) / 2) + var(--hero-gap, 20px));
+    /* Perfectly placed immediately below the logo with exact gap */
+    top: calc(var(--hero-logo-top, 36%) + var(--hero-logo-half, 105px) + var(--hero-gap, 24px));
   }
 
   #sceptix-wordmark .word-muted {
@@ -37,29 +41,28 @@
   }
 
   /* Mobile portrait & narrow screens:
-     Strictly 3 lines (The / sceptix / club) centered so each word has its own line.
-     Generously sized, bold, impactful, and properly centered with the logo. */
+     Strictly 3 lines (The / sceptix / club) centered on screen. */
   @media (max-width: 768px) {
     #sceptix-wordmark {
-      font-size: clamp(2.5rem, 11vw, 4.2rem);
-      line-height: 0.92;
-      letter-spacing: -0.03em;
+      font-size: clamp(2.2rem, 9.5vw, 3.6rem);
+      line-height: 0.95;
+      letter-spacing: -0.025em;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.06em;
-      white-space: nowrap;
+      justify-content: center;
+      gap: 0.08em;
     }
   }
 
   /* Wide screens: entire text fits cleanly on 1 single line */
   @media (min-width: 769px) {
     #sceptix-wordmark {
-      font-size: clamp(3.4rem, 6.8vw, 8rem);
+      font-size: clamp(3.2rem, 6.4vw, 7.2rem);
       line-height: 1;
       letter-spacing: -0.035em;
       white-space: nowrap;
-      display: inline-flex;
+      display: flex;
       flex-direction: row;
       justify-content: center;
       align-items: baseline;
@@ -67,18 +70,18 @@
     }
   }
 
-  @media (min-width: 1200px) {
+  @media (min-width: 1300px) {
     #sceptix-wordmark {
-      font-size: 8rem;
+      font-size: 7.2rem;
     }
   }
 
-  /* Landscape / short screens where height is constrained: scale font down cleanly */
+  /* Landscape / short screens where height is constrained */
   @media (max-height: 520px) {
     #sceptix-wordmark {
-      font-size: clamp(1.8rem, 5.5vw, 3.2rem);
+      font-size: clamp(1.6rem, 5vw, 2.5rem);
       white-space: nowrap;
-      display: inline-flex;
+      display: flex;
       flex-direction: row;
       justify-content: center;
       align-items: baseline;
