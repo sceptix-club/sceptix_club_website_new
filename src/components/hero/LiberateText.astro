@@ -50,13 +50,13 @@
   #liberate-text {
     margin: 0;
     font-family: Inter, Roboto, 'Helvetica Neue', Arial, sans-serif;
-    font-size: clamp(30px, 4.2vw, 52px);
+    font-size: clamp(28px, 4vw, 50px);
     font-weight: 500;
     letter-spacing: -0.015em;
-    line-height: 1.15;
+    line-height: 1.2;
     color: #000000;
-    padding-left: clamp(24px, 12vw, 180px);
-    max-width: 48vw;
+    padding-left: clamp(24px, 10vw, 160px);
+    max-width: 44vw;
     opacity: 0;
     clip-path: inset(0 100% 0 0);
     transform: translateX(-18px);
@@ -65,15 +65,15 @@
   }
 
   /* Outer container: strictly manages right-edge positioning and clipping.
-     Positioned on the right with ~25% outside the right edge.
-     CSS transforms on this element are never touched by GSAP! */
+     Positioned far right with ~60% outside the right edge (matching screenshot reference)
+     so only the graceful left loops enter the screen, leaving huge breathing room for the text. */
   #liberate-logo-container {
     position: absolute;
     right: 0;
     top: 50%;
-    transform: translate(25%, -50%);
-    width: clamp(320px, 75vmin, 680px);
-    height: clamp(320px, 75vmin, 680px);
+    transform: translate(60%, -50%);
+    width: clamp(380px, 82vmin, 760px);
+    height: clamp(380px, 82vmin, 760px);
     pointer-events: none;
     z-index: 1;
   }
@@ -104,28 +104,31 @@
   /* Responsive adjustments */
   @media (max-width: 768px) {
     #liberate-text {
-      font-size: clamp(24px, 6.5vw, 36px);
+      font-size: clamp(22px, 5.6vw, 32px);
       padding-left: clamp(20px, 6vw, 36px);
-      max-width: 58vw;
+      max-width: 48vw;
+      line-height: 1.22;
     }
 
     #liberate-logo-container {
-      transform: translate(28%, -50%);
-      width: clamp(280px, 76vmin, 420px);
-      height: clamp(280px, 76vmin, 420px);
+      transform: translate(60%, -50%);
+      width: clamp(280px, 76vmin, 440px);
+      height: clamp(280px, 76vmin, 440px);
     }
   }
 
   @media (max-width: 480px) {
     #liberate-text {
+      font-size: clamp(19px, 5.2vw, 25px);
       padding-left: clamp(16px, 5vw, 24px);
-      max-width: 60vw;
+      max-width: 46vw;
+      line-height: 1.25;
     }
 
     #liberate-logo-container {
-      transform: translate(32%, -50%);
-      width: clamp(260px, 74vmin, 360px);
-      height: clamp(260px, 74vmin, 360px);
+      transform: translate(62%, -50%);
+      width: clamp(260px, 74vmin, 350px);
+      height: clamp(260px, 74vmin, 350px);
     }
   }
 
