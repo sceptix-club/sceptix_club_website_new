@@ -61,10 +61,10 @@ export function initHeroAnimation() {
     const wH = wrap!.offsetHeight;
     if (!wW || !wH) return;
 
-    const barCenterPxX = 0.51 * wW;
+    const barCenterPxX = 0.50 * wW;
     const barCenterPxY = 0.50 * wH;
-    const barW = wW * 0.63;
-    const barH = wH * 0.11;
+    const barW = wW * 0.65;
+    const barH = wH * 0.10;
 
     gsap.set(zoomBar!, {
       width: barW,
