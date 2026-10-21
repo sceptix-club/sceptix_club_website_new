@@ -1,0 +1,83 @@
+---
+import SceptixLogo from "./hero/SceptixLogo.astro";
+import SceptixWordmark from "./hero/SceptixWordmark.astro";
+import LiberateText from "./hero/LiberateText.astro";
+---
+
+<section id="sceptix-scene">
+  <div id="sceptix-stage">
+    <SceptixLogo />
+    <SceptixWordmark />
+    <LiberateText />
+  </div>
+</section>
+
+<style>
+  #sceptix-scene {
+    position: relative;
+    height: 100vh;
+    height: 100dvh;
+    background: #000;
+    overflow: hidden;
+  }
+
+  #sceptix-stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #000;
+    contain: paint;
+
+    /* Mobile portrait (default) */
+    --hero-logo-top: 30%;
+    --hero-logo-size: 160px;
+    --hero-logo-half: 80px;
+    --hero-gap: 16px;
+  }
+
+  /* Taller mobile screens (standard modern phones) */
+  @media (max-width: 768px) and (min-height: 680px) {
+    #sceptix-stage {
+      --hero-logo-top: 32%;
+      --hero-logo-size: 180px;
+      --hero-logo-half: 90px;
+      --hero-gap: 20px;
+    }
+  }
+
+  /* Tablets & Desktops */
+  @media (min-width: 769px) {
+    #sceptix-stage {
+      --hero-logo-top: 36%;
+      --hero-logo-size: 210px;
+      --hero-logo-half: 105px;
+      --hero-gap: 24px;
+    }
+  }
+
+  /* Large Desktops */
+  @media (min-width: 1200px) and (min-height: 750px) {
+    #sceptix-stage {
+      --hero-logo-top: 36%;
+      --hero-logo-size: 240px;
+      --hero-logo-half: 120px;
+      --hero-gap: 28px;
+    }
+  }
+
+  /* Short / landscape screens (constrained height) */
+  @media (max-height: 520px) {
+    #sceptix-stage {
+      --hero-logo-top: 24%;
+      --hero-logo-size: 100px;
+      --hero-logo-half: 50px;
+      --hero-gap: 10px;
+    }
+  }
+</style>
+
+<script>
+  import { initHeroAnimation } from "./hero/heroAnimation";
+  initHeroAnimation();
+</script>

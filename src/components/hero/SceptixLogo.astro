@@ -1,0 +1,61 @@
+---
+import sceptixLogoWhite from "../../assets/sceptix-logo-white.png";
+---
+
+<div id="sceptix-logo-wrap">
+  <!-- Ultra high-res PNG (1850x1850) cropped from image (2).png for zero-blur scaling & rotation -->
+  <img
+    id="sceptix-logo"
+    src={sceptixLogoWhite.src}
+    alt="SCEPTIX logo"
+    width="1850"
+    height="1850"
+    decoding="async"
+    draggable="false"
+  />
+  <!-- Optimized GPU white box matching the diagonal bar for high-performance Phase 2 takeover -->
+  <div id="sceptix-zoom-bar" aria-hidden="true"></div>
+</div>
+
+<style>
+  #sceptix-logo-wrap {
+    position: absolute;
+    left: 50%;
+    top: var(--hero-logo-top, 36%);
+    width: var(--hero-logo-size, 210px);
+    height: var(--hero-logo-size, 210px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    pointer-events: none;
+    transform-origin: 50% 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  #sceptix-logo {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+    user-select: none;
+    -webkit-user-drag: none;
+    pointer-events: none;
+  }
+
+  /* GPU-accelerated white box – position/size set dynamically by JS to match actual SVG bar */
+  #sceptix-zoom-bar {
+    position: absolute;
+    background: #ffffff;
+    border-radius: 9999px;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #sceptix-logo-wrap {
+      transform: translate(-50%, -50%) !important;
+    }
+  }
+</style>

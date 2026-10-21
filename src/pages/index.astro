@@ -1,11 +1,41 @@
 ---
-import Welcome from '../components/Welcome.astro';
+import SceptixHero from '../components/SceptixHero.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
 ---
 
 <Layout>
-	<Welcome />
+	<SceptixHero />
+	<section id="after-hero">
+		<div class="after-inner">
+			<h2>Welcome to SCEPTIX</h2>
+			<p>Scroll up to replay the intro. Content continues here on a white background after the logo takeover.</p>
+		</div>
+	</section>
 </Layout>
+
+<style>
+	#after-hero {
+		min-height: 100vh;
+		background: #ffffff;
+		color: #111;
+		display: grid;
+		place-items: center;
+		padding: 64px 24px;
+	}
+	.after-inner {
+		max-width: 720px;
+		text-align: center;
+		font-family: Inter, Roboto, 'Helvetica Neue', Arial, sans-serif;
+	}
+	.after-inner h2 {
+		font-size: clamp(28px, 4vw, 44px);
+		letter-spacing: 0.08em;
+		margin: 0 0 12px;
+	}
+	.after-inner p {
+		font-size: 18px;
+		line-height: 1.6;
+		color: #4b5563;
+		margin: 0;
+	}
+</style>
