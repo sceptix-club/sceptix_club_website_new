@@ -1,42 +1,48 @@
 ---
 import SceptixHero from '../components/SceptixHero.astro';
 import Layout from '../layouts/Layout.astro';
-import ThemeToggle from '../components/ThemeToggle.astro';
+import Navbar from '../components/Navbar.astro';
 ---
 
 <Layout>
+	<Navbar />
 	<SceptixHero />
-	<section id="after-hero" class="bg-background text-foreground transition-colors duration-200">
-		<div class="after-inner flex flex-col items-center">
-			<div class="mb-6">
-				<ThemeToggle />
+	<main id="main-content" class="bg-background text-foreground transition-colors duration-200">
+		<section id="about" class="min-h-screen grid place-items-center px-6 py-24 scroll-mt-20">
+			<div class="max-w-3xl mx-auto text-center font-sans">
+				<h2 class="text-3xl sm:text-5xl font-black tracking-tight mb-4 text-foreground">Welcome to SCEPTIX</h2>
+				<p class="text-lg sm:text-xl text-muted-foreground leading-relaxed">
+					Scroll up to replay the intro. The digital home and premier technical club for engineering minds.
+				</p>
 			</div>
-			<h2 class="text-foreground">Welcome to SCEPTIX</h2>
-			<p class="text-muted-foreground">Scroll up to replay the intro. Content continues here seamlessly with persistent dual-theme support.</p>
-		</div>
-	</section>
-</Layout>
+		</section>
 
-<style>
-	#after-hero {
-		min-height: 100vh;
-		display: grid;
-		place-items: center;
-		padding: 64px 24px;
-	}
-	.after-inner {
-		max-width: 720px;
-		text-align: center;
-		font-family: Inter, Roboto, 'Helvetica Neue', Arial, sans-serif;
-	}
-	.after-inner h2 {
-		font-size: clamp(28px, 4vw, 44px);
-		letter-spacing: 0.08em;
-		margin: 0 0 12px;
-	}
-	.after-inner p {
-		font-size: 18px;
-		line-height: 1.6;
-		margin: 0;
-	}
-</style>
+		<section id="domains" class="min-h-[50vh] grid place-items-center px-6 py-24 scroll-mt-20 border-t border-border/40">
+			<div class="max-w-3xl mx-auto text-center font-sans">
+				<h2 class="text-2xl sm:text-4xl font-bold tracking-tight mb-2 text-foreground">Technical Domains</h2>
+				<p class="text-muted-foreground">Web-Development, AI/ML, IOT, App Development</p>
+			</div>
+		</section>
+
+		<section id="projects" class="min-h-[50vh] grid place-items-center px-6 py-24 scroll-mt-20 border-t border-border/40">
+			<div class="max-w-3xl mx-auto text-center font-sans">
+				<h2 class="text-2xl sm:text-4xl font-bold tracking-tight mb-2 text-foreground">Featured Projects</h2>
+				<p class="text-muted-foreground">Production-grade software and hardware applications engineered by members.</p>
+			</div>
+		</section>
+
+		<section id="events" class="min-h-[50vh] grid place-items-center px-6 py-24 scroll-mt-20 border-t border-border/40">
+			<div class="max-w-3xl mx-auto text-center font-sans">
+				<h2 class="text-2xl sm:text-4xl font-bold tracking-tight mb-2 text-foreground">Events & Workshops</h2>
+				<p class="text-muted-foreground">Hands-on technical workshops, hackathons, and speaker sessions.</p>
+			</div>
+		</section>
+
+		<section id="team" class="min-h-[50vh] grid place-items-center px-6 py-24 scroll-mt-20 border-t border-border/40">
+			<div class="max-w-3xl mx-auto text-center font-sans">
+				<h2 class="text-2xl sm:text-4xl font-bold tracking-tight mb-2 text-foreground">Core Team</h2>
+				<p class="text-muted-foreground">Student leadership and domain mentors driving club initiatives.</p>
+			</div>
+		</section>
+	</main>
+</Layout>
