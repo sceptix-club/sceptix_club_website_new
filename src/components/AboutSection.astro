@@ -1,0 +1,84 @@
+---
+import { aboutContent } from '../data/about';
+
+const { tag, title, subtitle, missionTitle, mission, visionTitle, vision, communityPhilosophyTitle, communityPhilosophy, stats } =
+  aboutContent;
+---
+
+<section id="about" class="scroll-mt-20 py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+  <!-- Section Header -->
+  <div class="text-center max-w-3xl mx-auto mb-16 sm:mb-20">
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold tracking-widest uppercase bg-accent/10 text-accent border border-accent/20 mb-4">
+      <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
+      <span>{tag}</span>
+    </div>
+    <h2 class="text-3xl sm:text-5xl font-black tracking-tight text-foreground mb-6">
+      {title}
+    </h2>
+    <p class="text-lg sm:text-xl text-muted-foreground leading-relaxed">
+      {subtitle}
+    </p>
+  </div>
+
+  <!-- Core Pillars (Mission, Vision, Philosophy) -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 mb-16 sm:mb-20">
+    <!-- Mission Card -->
+    <div class="flex flex-col justify-between p-6 sm:p-8 rounded-2xl bg-card border border-border/70 hover:border-accent/40 hover:shadow-lg hover:shadow-accent/5 transition-all duration-300">
+      <div>
+        <div class="w-10 h-10 rounded-xl bg-accent/10 text-accent flex items-center justify-center mb-5">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+        </div>
+        <h3 class="text-xl font-bold text-foreground mb-3">{missionTitle}</h3>
+        <p class="text-sm sm:text-base text-muted-foreground leading-relaxed">{mission}</p>
+      </div>
+    </div>
+
+    <!-- Vision Card -->
+    <div class="flex flex-col justify-between p-6 sm:p-8 rounded-2xl bg-card border border-border/70 hover:border-accent/40 hover:shadow-lg hover:shadow-accent/5 transition-all duration-300">
+      <div>
+        <div class="w-10 h-10 rounded-xl bg-accent/10 text-accent flex items-center justify-center mb-5">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+          </svg>
+        </div>
+        <h3 class="text-xl font-bold text-foreground mb-3">{visionTitle}</h3>
+        <p class="text-sm sm:text-base text-muted-foreground leading-relaxed">{vision}</p>
+      </div>
+    </div>
+
+    <!-- Philosophy Card -->
+    <div class="flex flex-col justify-between p-6 sm:p-8 rounded-2xl bg-card border border-border/70 hover:border-accent/40 hover:shadow-lg hover:shadow-accent/5 transition-all duration-300">
+      <div>
+        <div class="w-10 h-10 rounded-xl bg-accent/10 text-accent flex items-center justify-center mb-5">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
+        </div>
+        <h3 class="text-xl font-bold text-foreground mb-3">{communityPhilosophyTitle}</h3>
+        <p class="text-sm sm:text-base text-muted-foreground leading-relaxed">{communityPhilosophy}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Impact Numerical Stats Grid -->
+  <div class="pt-12 border-t border-border/60">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+      {stats.map((stat) => (
+        <div class="flex flex-col items-center text-center p-6 rounded-2xl bg-muted/40 border border-border/40">
+          <span class="text-3xl sm:text-4xl lg:text-5xl font-black text-foreground tracking-tight mb-2">
+            {stat.value}
+          </span>
+          <span class="text-sm sm:text-base font-bold text-foreground mb-1">
+            {stat.label}
+          </span>
+          <span class="text-xs sm:text-sm text-muted-foreground leading-normal max-w-xs">
+            {stat.description}
+          </span>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

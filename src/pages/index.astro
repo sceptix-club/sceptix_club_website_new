@@ -2,20 +2,14 @@
 import SceptixHero from '../components/SceptixHero.astro';
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
+import AboutSection from '../components/AboutSection.astro';
 ---
 
 <Layout>
 	<Navbar />
 	<SceptixHero />
 	<main id="main-content" class="bg-background text-foreground transition-colors duration-200">
-		<section id="about" class="min-h-screen grid place-items-center px-6 py-24 scroll-mt-20">
-			<div class="max-w-3xl mx-auto text-center font-sans">
-				<h2 class="text-3xl sm:text-5xl font-black tracking-tight mb-4 text-foreground">Welcome to SCEPTIX</h2>
-				<p class="text-lg sm:text-xl text-muted-foreground leading-relaxed">
-					Scroll up to replay the intro. The digital home and premier technical club for engineering minds.
-				</p>
-			</div>
-		</section>
+		<AboutSection />
 
 		<section id="domains" class="min-h-[50vh] grid place-items-center px-6 py-24 scroll-mt-20 border-t border-border/40">
 			<div class="max-w-3xl mx-auto text-center font-sans">
