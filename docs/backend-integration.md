@@ -20,17 +20,20 @@ defines the handoff. The route and schedule below are proposed VPS settings.
    private configuration outside the public directory.
 3. Run the worker as an unprivileged service account. Install Node and Bun
    compatible with the root `package.json` and `bun.lock`. Supply the Sanity
-   connection settings privately at build time. Give the worker read access
-   to published content. Keep the signing secret exclusively on the receiver
-   and in Sanity's webhook configuration.
+   connection settings privately at build time, including a Viewer robot token
+   (created in Manage, API, Tokens) injected as `SANITY_API_READ_TOKEN`. New
+   Sanity projects require authenticated reads even on public datasets:
+   tokenless queries return HTTP 200 with empty results, not an error. See
+   [ADR-0002](../adr/0002-authenticated-content-reads.md). Keep the signing
+   secret exclusively on the receiver and in Sanity's webhook configuration.
 4. Configure the backend team's alert destination and run a manual build
    before enabling either trigger.
 
 ## Receive published changes
 
 Configure a [Sanity webhook](https://www.sanity.io/docs/content-lake/webhooks)
-to POST over HTTPS to `/hooks/sanity` on the site. Select the dataset the site
-reads. Enable create, update and delete for published site content, including
+to POST over HTTPS to `/hooks/sanity` on the site. Select the `production`
+dataset. Enable create, update and delete for published site content, including
 unpublishing. Exclude drafts and release versions. The worker reads current
 content from Sanity, so the payload only needs to signal a change.
 
@@ -69,7 +72,10 @@ cutoff on Home and Events, even when nobody publishes that day.
 
 1. In a fresh checkout of the approved revision, run `bun install --frozen-lockfile`
    and `bun run build` at the repository root. Fetch fresh published content
-   during the build. Fail the job if a required query fails.
+   during the build using the read token. Fail the job if a required query
+   fails, and fail it if a core collection (Domains) queries back empty: an
+   empty result means a missing or expired token, not missing content
+   ([ADR-0002](../adr/0002-authenticated-content-reads.md)).
 2. Check that `dist/index.html` exists and the generated pages contain the
    expected data. Stage the complete build in a new release directory.
    Atomically switch the web root to that release and refresh cached HTML.
@@ -92,6 +98,7 @@ cutoff on Home and Events, even when nobody publishes that day.
 | --- | --- |
 | Save a draft, then publish and later unpublish it | Draft stays private. Each published change reaches the public page within 10 minutes. |
 | Send an unsigned request | Receiver returns 401 and queues nothing. |
+| Run a build with a missing or expired read token | The job fails at the empty-content guard and the last good release stays online. |
 | Publish again during an active build | A follow-up build serves the latest change within the original deadline. |
 | Cross midnight in India without a publish | The event moves to Past within 24 hours and loses its registration link. |
 | Force a build failure, then restore the worker | The last good site stays online, the team receives an alert and a retry updates the site. |
