@@ -30,11 +30,11 @@ The lifecycle state of a **Project**: Planned, In Progress, Completed, Archived.
 The section a person belongs to in the member directory: Council, Member, Alumni.
 _Avoid_: team, tier, role category
 
+**Council**:
+The **Group** of club leaders. The Home page shows a Council summary that links to the member directory.
+
 **Display Order**:
 A manual sort number that orders people within a **Group**.
-
-**Statistic**:
-A manually entered label-and-value pair shown on the Home page. Not computed from other content.
 
 **Registration Link**:
 An external sign-up URL shown only on an **Upcoming Event**. Never shown on a **Past Event**.

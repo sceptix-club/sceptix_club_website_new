@@ -3,7 +3,6 @@ import {structureTool} from 'sanity/structure'
 import {api} from './env'
 import {domain} from './schemaTypes/domain'
 import {home} from './schemaTypes/home'
-import {statistic} from './schemaTypes/statistic'
 
 export default defineConfig({
   ...api,
@@ -20,9 +19,8 @@ export default defineConfig({
               .child(S.document().schemaType('home').documentId('home')),
             S.divider(),
             S.documentTypeListItem('domain'),
-            S.documentTypeListItem('statistic'),
           ]),
     }),
   ],
-  schema: {types: [domain, home, statistic]},
+  schema: {types: [domain, home]},
 })
