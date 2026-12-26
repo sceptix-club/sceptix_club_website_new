@@ -5,7 +5,9 @@ export const home = {
   heroTagline: 'Liberate the Mind',
   heroIntro:
     'We are Sceptix, the free and open-source software club of St Joseph Engineering College. We build, break and share software in the open.',
-  aboutTitle: 'About the Club',
+  aboutTitle: 'Built in the open',
   aboutDescription:
-    'Sceptix is the FOSS club of St Joseph Engineering College. We explore free and open-source software together across websites, apps, games, AI and media. Everything we make is open for you to learn from and build on.',
+    'Sceptix is the free and open-source software club of St Joseph Engineering College. We learn together across websites, apps, games, AI and media, and everything we make is open for you to read, use and build on.',
+  ctaLabel: 'Explore our projects',
+  ctaHref: '/projects',
 }
