@@ -1,0 +1,3 @@
+# Static site with webhook rebuilds and a daily cron
+
+The site must show published CMS changes within 10 minutes, roll events over from upcoming to past within 24 hours of their date (judged in India time), and score 90+ on Lighthouse mobile. We decided to keep the site a fully static Astro build: an editor publish triggers a webhook that rebuilds and redeploys on the VPS, and a daily cron rebuild guarantees the event rollover. SSR with live Sanity reads was rejected because it adds a runtime to host, costs Lighthouse performance, and the 10-minute budget makes rebuild latency a non-issue. Consequence: an upcoming event can linger up to ~24 hours past its date if no publish happens; the daily cron bounds this, matching the acceptance criteria.

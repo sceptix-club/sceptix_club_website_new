@@ -1,8 +1,8 @@
 # Sceptix Studio
 
-Use Node 22.21+ and npm from this folder. The Astro app runs separately.
+Use Node 22.12+ and npm from this folder. The Astro app runs separately.
 
-1. Run `npm ci` and copy `.env.example` to `.env.local`.
+1. Run `npm ci` and copy `.env.example` to `.env`.
 2. Set both values locally using the club's intended Sanity project and dataset.
    Keep credentials, project identifiers and environment values out of Git and tickets.
 3. Run `npx sanity login`, then `npm run dev`. Open the printed URL and sign in.

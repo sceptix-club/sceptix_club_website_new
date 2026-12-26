@@ -7,7 +7,7 @@ const entries = [
 ]
 
 export const domains = entries.map(({name, tagline}, index) => ({
-  _id: `domain-${name.toLowerCase()}`,
+  _id: `domain.${name.toLowerCase()}`,
   _type: 'domain',
   name,
   tagline,

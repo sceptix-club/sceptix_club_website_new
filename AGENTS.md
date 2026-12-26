@@ -20,3 +20,17 @@ Consult these guides before working on related tasks:
 - [Adding or managing content](https://docs.astro.build/en/guides/content-collections/)
 - [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
 - [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
+
+## Agent skills
+
+### Issue tracker
+
+Issues live in the GitHub Issues of `sceptix-club/sceptix_club_website_new` — the org repo, not this clone's origin, so every `gh` call passes `-R sceptix-club/sceptix_club_website_new`. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Default five triage labels, label string equal to role name. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: root `GLOSSARY.md` + `docs/adr/`. See `docs/agents/domain.md`.
