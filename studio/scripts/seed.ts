@@ -2,9 +2,10 @@ import {getCliClient} from 'sanity/cli'
 import {domains} from './domains.ts'
 import {sampleEvents} from './events.ts'
 import {home} from './home.ts'
+import {members} from './members.ts'
 import {projects} from './projects.ts'
 
-// 1x1 transparent PNG for sample media.
+// 1x1 transparent PNG shared by sample media.
 const placeholderPng =
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=='
 
@@ -32,6 +33,10 @@ async function seed() {
     ...event,
     images: [{_key: 'poster', _type: 'image', asset: {_type: 'reference', _ref: asset._id}}],
   }))
+  const memberDocs = members.map(member => ({
+    ...member,
+    image: {_type: 'image', asset: {_type: 'reference', _ref: asset._id}},
+  }))
 
   const transaction = client.transaction()
   transaction.createIfNotExists(home)
@@ -47,9 +52,12 @@ async function seed() {
   for (const event of eventDocs) {
     transaction.createIfNotExists(event)
   }
+  for (const member of memberDocs) {
+    transaction.createIfNotExists(member)
+  }
   await transaction.commit()
 
-  const [homeRows, domainRows, projectRows, eventRows] = await Promise.all([
+  const [homeRows, domainRows, projectRows, eventRows, memberRows] = await Promise.all([
     client.fetch('*[_type == "home" && _id == "home"]{heroHeading, heroTagline, ctaLabel, ctaHref}'),
     client.fetch(
       '*[_type == "domain" && _id in $ids] | order(displayOrder asc){name, tagline, displayOrder}',
@@ -63,11 +71,16 @@ async function seed() {
       '*[_type == "event" && _id in $ids] | order(eventDate desc){name, eventDate, venue, eventType, "poster": images[0].asset._ref}',
       {ids: eventDocs.map(event => event._id)},
     ),
+    client.fetch<Array<{group: string; displayOrder: number; image?: string}>>(
+      '*[_type == "member" && _id in $ids] | order(group asc, displayOrder asc){group, displayOrder, "image": image.asset._ref}',
+      {ids: memberDocs.map(member => member._id)},
+    ),
   ])
   console.log('Home:', homeRows)
   console.table(domainRows)
   console.table(projectRows)
   console.table(eventRows)
+  console.table(memberRows)
   if (
     eventRows.length !== eventDocs.length ||
     eventRows.some(row => !row.poster || !row.eventDate || !row.venue || !row.eventType)
@@ -81,6 +94,23 @@ async function seed() {
     projectRows.some((row: {cover?: string; createdDate?: string}) => !row.cover || !row.createdDate)
   ) {
     throw new Error('Seed verification failed: some IDs are missing or belong to another document type.')
+  }
+  const memberGroups = ['Council', 'Member', 'Alumni']
+  const memberRowsAreOrdered = memberRows.every((row, index) => {
+    if (index === 0) return true
+    const previous = memberRows[index - 1]
+    return (
+      previous.group.localeCompare(row.group) <= 0 &&
+      (previous.group !== row.group || previous.displayOrder <= row.displayOrder)
+    )
+  })
+  if (
+    memberRows.length !== memberDocs.length ||
+    memberRows.some(row => !row.image || !Number.isInteger(row.displayOrder) || row.displayOrder < 1) ||
+    !memberGroups.every(group => memberRows.some(row => row.group === group)) ||
+    !memberRowsAreOrdered
+  ) {
+    throw new Error('Member seed verification failed: missing groups, images, or display order.')
   }
 }
 
