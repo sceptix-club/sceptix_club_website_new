@@ -33,6 +33,10 @@ _Avoid_: team, tier, role category
 **Council**:
 The **Group** of club leaders. The Home page shows a Council summary that links to the member directory.
 
+**Team**:
+Optional free-text working group for a **Member** whose work is not one of the five **Domains** (for example Design or PR).
+_Avoid_: department, committee
+
 **Display Order**:
 A manual sort number that orders people within a **Group**.
 
