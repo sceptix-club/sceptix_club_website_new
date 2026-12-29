@@ -4,6 +4,7 @@ type MemberEntry = {
   tagline: string
   group: 'Council' | 'Member' | 'Alumni'
   displayOrder: number
+  team?: string
 }
 
 const entries: MemberEntry[] = [
@@ -34,6 +35,7 @@ const entries: MemberEntry[] = [
     tagline: 'Second placeholder Member profile for testing display order.',
     group: 'Member',
     displayOrder: 2,
+    team: 'Design',
   },
   {
     name: 'Sample Alumni 1',

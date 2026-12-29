@@ -70,8 +70,20 @@ export const member = defineType({
     defineField({
       name: 'domain',
       title: 'Domain',
+      description: 'One of the five club Domains, when the member works in one.',
       type: 'reference',
       to: [{type: 'domain'}],
+    }),
+    defineField({
+      name: 'team',
+      title: 'Team',
+      description:
+        'Optional free-text team for a member whose work is not one of the five Domains (for example Design or PR).',
+      type: 'string',
+      validation: rule =>
+        rule.custom(value =>
+          !value || /\S/.test(value) ? true : 'Enter a team name or leave empty.',
+        ),
     }),
   ],
   orderings: [

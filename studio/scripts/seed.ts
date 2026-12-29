@@ -55,6 +55,11 @@ async function seed() {
   for (const member of memberDocs) {
     transaction.createIfNotExists(member)
   }
+  for (const member of members) {
+    if (member.team) {
+      transaction.patch(member._id, (patch) => patch.setIfMissing({team: member.team}))
+    }
+  }
   await transaction.commit()
 
   const [homeRows, domainRows, projectRows, eventRows, memberRows] = await Promise.all([
@@ -71,8 +76,8 @@ async function seed() {
       '*[_type == "event" && _id in $ids] | order(eventDate desc){name, eventDate, venue, eventType, "poster": images[0].asset._ref}',
       {ids: eventDocs.map(event => event._id)},
     ),
-    client.fetch<Array<{group: string; displayOrder: number; image?: string}>>(
-      '*[_type == "member" && _id in $ids] | order(group asc, displayOrder asc){group, displayOrder, "image": image.asset._ref}',
+    client.fetch<Array<{group: string; displayOrder: number; image?: string; team?: string}>>(
+      '*[_type == "member" && _id in $ids] | order(group asc, displayOrder asc){group, displayOrder, team, "image": image.asset._ref}',
       {ids: memberDocs.map(member => member._id)},
     ),
   ])
